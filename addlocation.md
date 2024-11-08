@@ -13,3 +13,27 @@ this image before adding data to the data base:
 and this image after adding the location 
 
 ![image](https://github.com/user-attachments/assets/d4403ff6-e590-4358-9580-bec8f8b1af07)
+
+and this is the request:
+
+Future<void> createLocation(double latitude, double longitude) async {
+  final url = Uri.parse(
+      'http://localhost:4000/api/admin/locations'); 
+
+  final headers = {
+    'Content-Type': 'application/json',
+    'Authorization': 'Bearer $token', 
+  };
+
+  final body = jsonEncode({
+    'latitude': latitude,
+    'longitude': longitude,
+  });
+
+  try {
+    final response = await http.post(url, headers: headers, body: body);
+    if (response.statusCode == 201) {
+      final data = jsonDecode(response.body);
+    }
+  } catch (e) {}
+}
